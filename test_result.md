@@ -101,3 +101,264 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Build Bzzin - a mobile app to meet people nearby with matching interests. Features: phone+OTP auth, 4-step onboarding, tabbed main app (Bees, Buzz, Activity, Profile), discovery list, user profiles."
+
+backend:
+  - task: "Health check endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "GET /api/health returns {status: ok}"
+
+  - task: "Send OTP endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "POST /api/auth/send-otp works with dev OTP 123456"
+
+  - task: "Verify OTP endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "POST /api/auth/verify-otp returns token and user, correctly identifies new/existing users"
+
+  - task: "Get current user endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "GET /api/auth/me returns authenticated user data"
+
+  - task: "Get users list endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "GET /api/users returns list of users (excluding current user)"
+
+  - task: "Update user endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "PUT /api/users/:id updates user profile including photos, interests, traits, favourites"
+
+frontend:
+  - task: "Splash screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Created branded splash screen with Bzzin logo, ngrok tunnel issues prevent testing"
+
+  - task: "Phone auth screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(auth)/phone.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Country code picker + phone input + Send OTP, cannot test due to tunnel"
+
+  - task: "OTP verification screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(auth)/otp.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "6-digit OTP input with auto-submit, resend timer, dev hint"
+
+  - task: "Welcome back screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(auth)/welcome-back.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Modal for returning users"
+
+  - task: "Onboarding - Basic info"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/onboarding/basic-info.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Name, DOB with date picker, profession, location, gender selector"
+
+  - task: "Onboarding - Photos"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/onboarding/photos.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "3-6 photo upload with image picker, base64 storage"
+
+  - task: "Onboarding - Bio & Interests"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/onboarding/bio-interests.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Bio text area, interests chips (min 3), personality traits"
+
+  - task: "Onboarding - Favourites"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/onboarding/favourites.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Food, Movie, Music, Place categories (max 4 each), API submit"
+
+  - task: "Bees tab (Discovery)"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/bees.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "User cards list, pull-to-refresh, full profile modal on tap"
+
+  - task: "Buzz tab"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/buzz.tsx"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Placeholder for events"
+
+  - task: "Activity tab"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/activity.tsx"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Placeholder for chats"
+
+  - task: "Profile tab"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Main photo, more photos grid, bio, interests, traits, favourites, logout"
+
+  - task: "Auth store (Zustand)"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/store/authStore.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Token + user persistence with SecureStore/AsyncStorage"
+
+  - task: "API service"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/services/api.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Axios with auth interceptor, all API calls"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Frontend screens testing when tunnel stabilizes"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Bzzin MVP built. Backend tested and working via curl. Frontend code compiles (expo export succeeds with 21 routes). Ngrok tunnel experiencing persistent connectivity issues preventing live preview testing."
