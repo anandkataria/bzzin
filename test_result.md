@@ -116,6 +116,9 @@ backend:
       - working: true
         agent: "main"
         comment: "GET /api/health returns {status: ok}"
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed - GET /api/health working correctly, returns status and timestamp"
 
   - task: "Send OTP endpoint"
     implemented: true
@@ -128,6 +131,9 @@ backend:
       - working: true
         agent: "main"
         comment: "POST /api/auth/send-otp works with dev OTP 123456"
+      - working: true
+        agent: "testing"
+        comment: "Verified - POST /api/auth/send-otp accepts E.164 phone format, returns dev OTP 123456 for testing, logs OTP requests correctly"
 
   - task: "Verify OTP endpoint"
     implemented: true
@@ -140,6 +146,9 @@ backend:
       - working: true
         agent: "main"
         comment: "POST /api/auth/verify-otp returns token and user, correctly identifies new/existing users"
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed - POST /api/auth/verify-otp correctly handles dev OTP 123456, returns valid JWT token, sets isNewUser:true for new users and isNewUser:false for existing users, creates user records properly"
 
   - task: "Get current user endpoint"
     implemented: true
@@ -152,6 +161,9 @@ backend:
       - working: true
         agent: "main"
         comment: "GET /api/auth/me returns authenticated user data"
+      - working: true
+        agent: "testing"
+        comment: "Verified - GET /api/auth/me correctly validates Bearer token, returns authenticated user data with all fields (id, phone, profile data)"
 
   - task: "Get users list endpoint"
     implemented: true
@@ -164,6 +176,9 @@ backend:
       - working: true
         agent: "main"
         comment: "GET /api/users returns list of users (excluding current user)"
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed - GET /api/users correctly excludes current user from results, returns proper user list format, handles authentication properly"
 
   - task: "Update user endpoint"
     implemented: true
@@ -176,6 +191,9 @@ backend:
       - working: true
         agent: "main"
         comment: "PUT /api/users/:id updates user profile including photos, interests, traits, favourites"
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed - PUT /api/users/{id} allows users to update only their own profiles (403 for others), correctly updates name/age/profession/bio/interests/traits/favourites/location, returns updated user data"
 
 frontend:
   - task: "Splash screen"
